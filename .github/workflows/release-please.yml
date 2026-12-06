@@ -53,6 +53,6 @@ jobs:
 
       - name: Release Please
         id: release
-        uses: TrogonStack/github-actions/actions/release-please@fa5c7e1fb4020228d00ebf5f4b3b8e1da4dffb62 # release-please@v0.2.0
+        uses: TrogonStack/github-actions/actions/release-please@62073c3e95d3e11ab8334b543622137e3075b8b6 # release-please@v0.3.0
         with:
           token: ${{ steps.releaser.outputs.token }}
