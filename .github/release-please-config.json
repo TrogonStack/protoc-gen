@@ -8,7 +8,6 @@
   "pull-request-header": "An automated release has been created for you.",
   "tag-separator": "@",
   "separate-pull-requests": true,
-  "signoff": "SHT Bot <61149376+sht-bot@users.noreply.github.com>",
   "changelog-sections": [
     {
       "type": "feat",
