@@ -6,6 +6,10 @@ import "google/protobuf/descriptor.proto";
 
 extend google.protobuf.EnumValueOptions {
   optional string my_custom_option = 50005;
+  // A numeric (varint-encoded) custom enum value option, as opposed to
+  // my_custom_option's length-delimited string. This is the exact shape from
+  // https://github.com/elixir-protobuf/protobuf/issues/138
+  optional uint32 my_enum_value_option = 50006;
 }
 
 extend google.protobuf.MessageOptions {
@@ -16,6 +20,7 @@ enum EnumWithCustomOptions {
   MY_ENUM_NOT_SET = 0;
   MY_ENUM_FOO = 1 [(my_custom_option) = "hello"];
   MY_ENUM_BAR = 2;
+  MY_ENUM_BAZ = 3 [(my_enum_value_option) = 321];
 }
 
 message MessageWithCustomOptions {

@@ -171,17 +171,22 @@ func TestDecodeUnknownFieldsReplacementCharacterIsPrintable(t *testing.T) {
 	assert.Equal(t, `"�"`, entries[0].Value.render(0))
 }
 
+// TestDecodeUnknownFieldsVarint covers a numeric (uint32) custom enum value
+// option, which reaches the decoder as a wire-type-0 unknown field rather than
+// the wire-type-2 strings the other fixtures carry. See
+// https://github.com/elixir-protobuf/protobuf/issues/138
 func TestDecodeUnknownFieldsVarint(t *testing.T) {
 	t.Parallel()
 
-	// tag: field 2, wire type 0 (varint) -> (2 << 3) | 0 = 16; value 150 (varint: 0x96 0x01)
-	raw := []byte{16, 0x96, 0x01}
+	// Empirically captured raw unknown bytes for MY_ENUM_BAZ's EnumValueOptions
+	// (field 50006, wire type 0, 321) from testdata/proto/custom_options.proto.
+	raw := []byte{176, 181, 24, 193, 2}
 
 	entries := decodeUnknownFields(raw)
 	require.Len(t, entries, 1)
-	assert.Equal(t, int32(2), entries[0].Number)
+	assert.Equal(t, int32(50006), entries[0].Number)
 	assert.Equal(t, int32(0), entries[0].WireType)
-	assert.Equal(t, "150", entries[0].Value.render(0))
+	assert.Equal(t, "321", entries[0].Value.render(0))
 }
 
 // TestGenerateDescriptorsIntegration builds a FileDescriptorSet from
@@ -218,4 +223,15 @@ func TestGenerateDescriptorsIntegration(t *testing.T) {
 	wantExt, err := os.ReadFile(filepath.Join("testdata", "golden", "gen_descriptors", "test", "pb_extension.pb.ex"))
 	require.NoError(t, err)
 	assert.Equal(t, string(wantExt), extFile.GetContent())
+}
+
+// TestGenerateDescriptorsDifferential_CustomOptions covers custom_options.proto
+// end-to-end under gen_descriptors=true,include_docs=true against the real
+// escript, so custom-option preservation is guarded against the reference
+// implementation itself rather than only against a pinned golden snapshot.
+// See https://github.com/elixir-protobuf/protobuf/issues/138
+func TestGenerateDescriptorsDifferential_CustomOptions(t *testing.T) {
+	t.Parallel()
+
+	assertMatchesReference(t, "gen_descriptors=true,include_docs=true", "custom_options.proto")
 }
