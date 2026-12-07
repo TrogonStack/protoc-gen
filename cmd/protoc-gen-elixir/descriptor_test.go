@@ -171,10 +171,10 @@ func TestDecodeUnknownFieldsReplacementCharacterIsPrintable(t *testing.T) {
 	assert.Equal(t, `"�"`, entries[0].Value.render(0))
 }
 
-// TestDecodeUnknownFieldsVarint covers elixir-protobuf/protobuf#138's shape: a
-// numeric (uint32) custom enum value option, which reaches the decoder as a
-// wire-type-0 unknown field rather than the wire-type-2 strings the other
-// fixtures carry.
+// TestDecodeUnknownFieldsVarint covers a numeric (uint32) custom enum value
+// option, which reaches the decoder as a wire-type-0 unknown field rather than
+// the wire-type-2 strings the other fixtures carry. See
+// https://github.com/elixir-protobuf/protobuf/issues/138
 func TestDecodeUnknownFieldsVarint(t *testing.T) {
 	t.Parallel()
 
@@ -227,9 +227,9 @@ func TestGenerateDescriptorsIntegration(t *testing.T) {
 
 // TestGenerateDescriptorsDifferential_CustomOptions covers custom_options.proto
 // end-to-end under gen_descriptors=true,include_docs=true against the real
-// escript, so the custom-option preservation reported in
-// elixir-protobuf/protobuf#138 is guarded against the reference implementation
-// itself rather than only against a pinned golden snapshot.
+// escript, so custom-option preservation is guarded against the reference
+// implementation itself rather than only against a pinned golden snapshot.
+// See https://github.com/elixir-protobuf/protobuf/issues/138
 func TestGenerateDescriptorsDifferential_CustomOptions(t *testing.T) {
 	t.Parallel()
 

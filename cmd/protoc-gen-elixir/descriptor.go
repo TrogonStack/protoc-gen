@@ -235,10 +235,10 @@ func decodeUnknownFieldValue(typ protowire.Type, raw []byte) (elixirTerm, int) {
 		}
 		// Rendered as a plain decimal integer, matching both the escript's own
 		// output for custom_options.proto's uint32 enum value option
-		// ({50006, 0, 321}, the elixir-protobuf/protobuf#138 shape) and how
-		// every other integer literal in this codebase is emitted
-		// (renderDefaultValue's int branch, groupIntegerDigits'
-		// extension-range branch).
+		// ({50006, 0, 321}) and how every other integer literal in this
+		// codebase is emitted (renderDefaultValue's int branch,
+		// groupIntegerDigits' extension-range branch). See
+		// https://github.com/elixir-protobuf/protobuf/issues/138
 		return uintTerm(v), n
 	case protowire.Fixed32Type:
 		v, n := protowire.ConsumeFixed32(raw)
