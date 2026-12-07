@@ -39,6 +39,22 @@ defmodule Test.EnumWithCustomOptions do
           options: nil,
           __unknown_fields__: [],
           __protobuf__: true
+        },
+        %Google.Protobuf.EnumValueDescriptorProto{
+          name: "MY_ENUM_BAZ",
+          number: 3,
+          options: %Google.Protobuf.EnumValueOptions{
+            deprecated: false,
+            features: nil,
+            debug_redact: false,
+            feature_support: nil,
+            uninterpreted_option: [],
+            __pb_extensions__: %{},
+            __unknown_fields__: [{50006, 0, 321}],
+            __protobuf__: true
+          },
+          __unknown_fields__: [],
+          __protobuf__: true
         }
       ],
       options: nil,
@@ -52,6 +68,7 @@ defmodule Test.EnumWithCustomOptions do
   field :MY_ENUM_NOT_SET, 0
   field :MY_ENUM_FOO, 1
   field :MY_ENUM_BAR, 2
+  field :MY_ENUM_BAZ, 3
 end
 
 defmodule Test.MessageWithCustomOptions do

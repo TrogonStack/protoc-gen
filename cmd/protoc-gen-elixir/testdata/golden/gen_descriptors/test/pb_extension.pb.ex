@@ -6,6 +6,11 @@ defmodule Test.PbExtension do
     type: :string,
     json_name: "myCustomOption"
 
+  extend Google.Protobuf.EnumValueOptions, :my_enum_value_option, 50006,
+    optional: true,
+    type: :uint32,
+    json_name: "myEnumValueOption"
+
   extend Google.Protobuf.MessageOptions, :lowercase_name, 51300,
     optional: true,
     type: :string,

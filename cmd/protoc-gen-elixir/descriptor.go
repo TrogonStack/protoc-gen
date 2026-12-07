@@ -192,11 +192,11 @@ type unknownFieldEntry struct {
 
 // decodeUnknownFields walks raw (a message's ProtoReflect().GetUnknown())
 // and decodes it into an ordered list of (field_number, wire_type, value)
-// tuples. Only wire type 2
-// (length-delimited) is fixture-evidenced (both {50005, 2, "hello"} and
-// {51300, 2, "message_with_custom_options"} are length-delimited string
-// values) - wire types 0 (varint) and 1/5 (fixed64/fixed32) are best-effort,
-// UNEVIDENCED extrapolations, called out at their own render sites below.
+// tuples. Wire types 2 (length-delimited) and 0 (varint) are fixture-evidenced
+// ({50005, 2, "hello"} and {51300, 2, "message_with_custom_options"} for the
+// former, {50006, 0, 321} for the latter) - wire types 1/5 (fixed64/fixed32)
+// are best-effort, UNEVIDENCED extrapolations, called out at their own render
+// sites below.
 func decodeUnknownFields(raw []byte) []unknownFieldEntry {
 	var entries []unknownFieldEntry
 
@@ -233,11 +233,12 @@ func decodeUnknownFieldValue(typ protowire.Type, raw []byte) (elixirTerm, int) {
 		if n < 0 {
 			return nil, -1
 		}
-		// UNEVIDENCED: no fixture exercises a varint-typed unknown field: both
-		// corpus examples are wire type 2 (length-delimited strings). Rendered
-		// as a plain decimal integer, matching how every other integer
-		// literal in this codebase is emitted (renderDefaultValue's int
-		// branch, groupIntegerDigits' extension-range branch).
+		// Rendered as a plain decimal integer, matching both the escript's own
+		// output for custom_options.proto's uint32 enum value option
+		// ({50006, 0, 321}, the elixir-protobuf/protobuf#138 shape) and how
+		// every other integer literal in this codebase is emitted
+		// (renderDefaultValue's int branch, groupIntegerDigits'
+		// extension-range branch).
 		return uintTerm(v), n
 	case protowire.Fixed32Type:
 		v, n := protowire.ConsumeFixed32(raw)
