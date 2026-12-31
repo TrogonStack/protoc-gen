@@ -22,6 +22,33 @@ func TestGenerateFromDescriptorFixture(t *testing.T) {
 	require.Contains(t, content, "pub struct StaticTemplate;")
 }
 
+func TestGenerateTreatsEditionFilesLikeProto3(t *testing.T) {
+	expected := generate(validRequest(t))
+	require.Empty(t, expected.GetError())
+	require.NotZero(t, expected.GetSupportedFeatures()&uint64(pluginpb.CodeGeneratorResponse_FEATURE_SUPPORTS_EDITIONS))
+
+	for _, edition := range []descriptorpb.Edition{
+		descriptorpb.Edition_EDITION_2023,
+		descriptorpb.Edition_EDITION_2024,
+	} {
+		t.Run(edition.String(), func(t *testing.T) {
+			require.GreaterOrEqual(t, int32(edition), expected.GetMinimumEdition())
+			require.LessOrEqual(t, int32(edition), expected.GetMaximumEdition())
+
+			request := validRequest(t)
+			for _, file := range request.ProtoFile {
+				if file.GetName() == request.FileToGenerate[0] {
+					file.Syntax = proto.String("editions")
+					file.Edition = edition.Enum()
+				}
+			}
+			response := generate(request)
+			require.Empty(t, response.GetError())
+			require.Equal(t, expected.GetFile()[0].GetContent(), response.GetFile()[0].GetContent())
+		})
+	}
+}
+
 func validRequest(t *testing.T) *pluginpb.CodeGeneratorRequest {
 	t.Helper()
 	var descriptors descriptorpb.FileDescriptorSet
