@@ -94,6 +94,7 @@ normal Rust dependency in the application that includes the generated files.
 
 Only Rust UUID recipes are implemented. Advertising proto3 optional support
 allows recipe enums to coexist with optional message fields; the plugin does
-not generate protobuf message implementations. Descriptor option wire shapes
+not generate protobuf message implementations. Files may use proto2, proto3
+or Protobuf editions through 2024; the syntax does not affect a recipe. Descriptor option wire shapes
 are validated before code emission. Any failed file prevents all output for
 that request.
